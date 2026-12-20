@@ -81,7 +81,7 @@
         <form id="loginForm" class="space-y-4">
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="label_id">รหัสนักศึกษา / ชื่อผู้ใช้</label>
-            <input type="text" name="student_id" required placeholder="เช่น 66010001 หรือ admin"
+            <input type="text" name="student_id" required data-i18n-placeholder="ph_login_id" placeholder="เช่น 66010001 หรือ admin"
               class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
           </div>
           <div>
@@ -102,7 +102,7 @@
         <form id="registerForm" class="hidden space-y-4">
           <div>
             <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="label_name">ชื่อ-นามสกุล</label>
-            <input type="text" name="full_name" required placeholder="สมชาย ใจดี"
+            <input type="text" name="full_name" required data-i18n-placeholder="ph_fullname" placeholder="สมชาย ใจดี"
               class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none transition">
           </div>
           <div>
@@ -184,7 +184,7 @@
               <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold">📋</span>
               <h3 class="text-lg font-bold text-slate-800" data-i18n="my_apps">ประวัติการยื่นขอทุน</h3>
             </div>
-            <button onclick="loadApplications()" class="text-xs text-blue-600 hover:underline font-medium">🔄 Refresh</button>
+            <button onclick="loadApplications()" class="text-xs text-blue-600 hover:underline font-medium">🔄 <span data-i18n="btn_refresh">รีเฟรช</span></button>
           </div>
           <div id="studentAppsList" class="space-y-3 flex-grow overflow-y-auto max-h-[420px] pr-1"></div>
         </div>
@@ -236,15 +236,15 @@
 
         <form id="addScholarshipForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80 mb-4">
           <div class="sm:col-span-5">
-            <input type="text" name="name" required placeholder="ชื่อทุนการศึกษา (เช่น ทุนนวัตกรรมดิจิทัล)"
+            <input type="text" name="name" required data-i18n-placeholder="ph_schol_name" placeholder="ชื่อทุนการศึกษา (เช่น ทุนนวัตกรรมดิจิทัล)"
               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:ring-2 focus:ring-purple-500 outline-none">
           </div>
           <div class="sm:col-span-3">
-            <input type="text" name="amount" required placeholder="มูลค่าทุน (เช่น 25,000 บาท)"
+            <input type="text" name="amount" required data-i18n-placeholder="ph_schol_amount" placeholder="มูลค่าทุน (เช่น 25,000 บาท)"
               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:ring-2 focus:ring-purple-500 outline-none">
           </div>
           <div class="sm:col-span-2">
-            <input type="number" step="0.01" min="0" max="4" name="min_gpa" placeholder="เกรดขั้นต่ำ (2.50)"
+            <input type="number" step="0.01" min="0" max="4" name="min_gpa" data-i18n-placeholder="ph_schol_gpa" placeholder="เกรดขั้นต่ำ (2.50)"
               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:ring-2 focus:ring-purple-500 outline-none">
           </div>
           <div class="sm:col-span-2">
@@ -267,7 +267,7 @@
             <p class="text-slate-300 text-xs mt-1" data-i18n="admin_sub">ตรวจสอบเอกสารประกอบการสมัครและอนุมัติผลการรับทุน</p>
           </div>
           <button onclick="loadApplications()" class="text-xs font-semibold bg-white/10 hover:bg-white/20 px-4 py-2 rounded-xl border border-white/15 transition">
-            🔄 รีเฟรชข้อมูล
+            🔄 <span data-i18n="btn_refresh_data">รีเฟรชข้อมูล</span>
           </button>
         </div>
 
@@ -293,7 +293,7 @@
 
   <script>
     const API_URL = 'https://scholarship-d2xw.onrender.com';
-    let currentLang = 'th';
+    let currentLang = localStorage.getItem('lang') || 'th';
 
     const translations = {
       th: {
@@ -309,6 +309,8 @@
         label_id: "รหัสนักศึกษา / ชื่อผู้ใช้",
         label_pass: "รหัสผ่าน",
         label_name: "ชื่อ-นามสกุล",
+        ph_login_id: "เช่น 66010001 หรือ admin",
+        ph_fullname: "สมชาย ใจดี",
         btn_login: "เข้าสู่ระบบ",
         btn_register: "ยืนยันการลงทะเบียน",
         student_badge: "พอร์ทัลสำหรับนักศึกษา",
@@ -324,12 +326,17 @@
         upload_hint: "คลิกเพื่อเลือกไฟล์เอกสาร (PDF, JPG, PNG)",
         btn_submit: "ส่งใบสมัครทุนการศึกษา",
         my_apps: "ประวัติการยื่นขอทุน",
+        btn_refresh: "รีเฟรช",
+        btn_refresh_data: "รีเฟรชข้อมูล",
         stat_total: "ใบสมัครทั้งหมด",
         stat_pending: "รอพิจารณา",
         stat_approved: "อนุมัติแล้ว",
         stat_rejected: "ไม่อนุมัติ",
         manage_schol_title: "จัดการรายการทุนการศึกษาที่เปิดรับ",
         manage_schol_sub: "เพิ่มหรือลบประเภททุนการศึกษา (รายการที่เพิ่มจะไปแสดงในหน้าสมัครของนักศึกษาทันที)",
+        ph_schol_name: "ชื่อทุนการศึกษา (เช่น ทุนนวัตกรรมดิจิทัล)",
+        ph_schol_amount: "มูลค่าทุน (เช่น 25,000 บาท)",
+        ph_schol_gpa: "เกรดขั้นต่ำ (2.50)",
         btn_add_schol: "เพิ่มทุน",
         admin_title: "รายชื่อผู้สมัครและพิจารณาทุน",
         admin_sub: "ตรวจสอบเอกสารประกอบการสมัครและอนุมัติผลการรับทุน",
@@ -337,7 +344,17 @@
         th_type: "ประเภททุน",
         th_doc: "เอกสารแนบ",
         th_status: "สถานะ",
-        th_action: "การพิจารณา"
+        th_action: "การพิจารณา",
+        amount_label: "มูลค่า",
+        min_gpa_label: "ขั้นต่ำ GPAX",
+        btn_approve: "อนุมัติ",
+        btn_reject: "ไม่อนุมัติ",
+        btn_view_file: "เปิดดูไฟล์",
+        status_approved: "✅ อนุมัติแล้ว",
+        status_rejected: "❌ ไม่อนุมัติ",
+        status_pending: "⏳ รอพิจารณา",
+        empty_apps: "ยังไม่มีข้อมูลผู้สมัครทุน",
+        empty_my_apps: "ยังไม่มีประวัติการสมัครทุน"
       },
       en: {
         nav_brand: "Scholarship Portal",
@@ -352,6 +369,8 @@
         label_id: "Student ID / Username",
         label_pass: "Password",
         label_name: "Full Name",
+        ph_login_id: "e.g. 66010001 or admin",
+        ph_fullname: "John Doe",
         btn_login: "Sign In",
         btn_register: "Create Account",
         student_badge: "Student Portal",
@@ -367,12 +386,17 @@
         upload_hint: "Click to select document (PDF, JPG, PNG)",
         btn_submit: "Submit Application",
         my_apps: "Application History",
+        btn_refresh: "Refresh",
+        btn_refresh_data: "Refresh Data",
         stat_total: "Total Applications",
         stat_pending: "Pending Review",
         stat_approved: "Approved",
         stat_rejected: "Rejected",
         manage_schol_title: "Manage Available Scholarships",
         manage_schol_sub: "Add or remove scholarships (Changes reflect immediately for students)",
+        ph_schol_name: "Scholarship Name (e.g. Digital Innovation)",
+        ph_schol_amount: "Amount (e.g. 25,000 THB)",
+        ph_schol_gpa: "Min GPA (2.50)",
         btn_add_schol: "Add",
         admin_title: "Scholarship Applicants & Review",
         admin_sub: "Review supporting documents and manage approvals",
@@ -380,7 +404,17 @@
         th_type: "Scholarship",
         th_doc: "Document",
         th_status: "Status",
-        th_action: "Decision"
+        th_action: "Decision",
+        amount_label: "Amount",
+        min_gpa_label: "Min GPAX",
+        btn_approve: "Approve",
+        btn_reject: "Reject",
+        btn_view_file: "View File",
+        status_approved: "✅ Approved",
+        status_rejected: "❌ Rejected",
+        status_pending: "⏳ Pending",
+        empty_apps: "No applications submitted yet",
+        empty_my_apps: "No application history yet"
       },
       zh: {
         nav_brand: "在线奖学金申请系统",
@@ -395,6 +429,8 @@
         label_id: "学号 / 用户名",
         label_pass: "密码",
         label_name: "姓名",
+        ph_login_id: "例如 66010001 或 admin",
+        ph_fullname: "张三",
         btn_login: "登录",
         btn_register: "确认注册",
         student_badge: "学生门户",
@@ -410,12 +446,17 @@
         upload_hint: "点击选择文件 (支持 PDF, JPG, PNG)",
         btn_submit: "提交奖学金申请",
         my_apps: "申请记录",
+        btn_refresh: "刷新",
+        btn_refresh_data: "刷新数据",
         stat_total: "申请总数",
         stat_pending: "待审核",
         stat_approved: "已批准",
         stat_rejected: "未通过",
         manage_schol_title: "管理开放申请的奖学金项目",
         manage_schol_sub: "添加或删除奖学金类型（更改将立即同步至学生申请页面）",
+        ph_schol_name: "奖学金名称（例如：数字创新奖学金）",
+        ph_schol_amount: "奖学金金额（例如：25,000 泰铢）",
+        ph_schol_gpa: "最低绩点 (2.50)",
         btn_add_schol: "添加",
         admin_title: "申请人名单与审核",
         admin_sub: "审核申请材料并管理奖学金审批结果",
@@ -423,41 +464,68 @@
         th_type: "奖学金类型",
         th_doc: "证明文件",
         th_status: "状态",
-        th_action: "审核操作"
+        th_action: "审核操作",
+        amount_label: "金额",
+        min_gpa_label: "最低 GPAX",
+        btn_approve: "批准",
+        btn_reject: "拒绝",
+        btn_view_file: "查看文件",
+        status_approved: "✅ 已批准",
+        status_rejected: "❌ 未通过",
+        status_pending: "⏳ 待审核",
+        empty_apps: "暂无申请人信息",
+        empty_my_apps: "暂无申请记录"
       }
     };
 
-    function setLanguage(lang) {
-      currentLang = lang;
+    function applyTranslations() {
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.classList.remove('bg-white', 'text-blue-700', 'shadow-sm');
         btn.classList.add('text-slate-500');
       });
-      const activeBtn = document.getElementById(`btn-${lang}`);
-      activeBtn.classList.add('bg-white', 'text-blue-700', 'shadow-sm');
-      activeBtn.classList.remove('text-slate-500');
+      const activeBtn = document.getElementById(`btn-${currentLang}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-white', 'text-blue-700', 'shadow-sm');
+        activeBtn.classList.remove('text-slate-500');
+      }
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (translations[lang][key]) el.innerText = translations[lang][key];
+        if (translations[currentLang][key]) el.innerText = translations[currentLang][key];
       });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (translations[currentLang][key]) el.placeholder = translations[currentLang][key];
+      });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      applyTranslations();
+      loadScholarships();
+      if (localStorage.getItem('token')) {
+        loadApplications();
+      }
     }
 
     async function loadScholarships() {
       try {
         const res = await fetch(`${API_URL}/api/scholarships`);
         const scholarships = await res.json();
+        const t = translations[currentLang];
 
         const heroList = document.getElementById('heroScholarshipList');
         heroList.innerHTML = scholarships.map(s => `
           <div class="bg-white/10 p-3 rounded-xl border border-white/10">
             <div class="font-bold text-white">🎓 ${s.name}</div>
-            <div class="text-[11px] text-blue-200 mt-0.5">มูลค่า: ${s.amount} | ขั้นต่ำ GPAX: ${s.min_gpa}</div>
+            <div class="text-[11px] text-blue-200 mt-0.5">${t.amount_label}: ${s.amount} | ${t.min_gpa_label}: ${s.min_gpa}</div>
           </div>
         `).join('');
 
         const selectEl = document.getElementById('scholarshipSelect');
-        selectEl.innerHTML = `<option value="">${translations[currentLang].opt_default}</option>` +
+        selectEl.innerHTML = `<option value="">${t.opt_default}</option>` +
           scholarships.map(s => `<option value="${s.name}">${s.name} (${s.amount} | GPAX ≥ ${s.min_gpa})</option>`).join('');
 
         const adminList = document.getElementById('adminScholarshipList');
@@ -467,7 +535,7 @@
               <div class="font-bold text-slate-800 text-sm">${s.name}</div>
               <div class="text-xs text-slate-500 mt-0.5">💰 ${s.amount} • 📊 GPAX ≥ ${s.min_gpa}</div>
             </div>
-            <button onclick="deleteScholarship(${s.id})" title="ลบรายการทุน" class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 hover:bg-rose-200 flex items-center justify-center text-xs font-bold transition">
+            <button onclick="deleteScholarship(${s.id})" class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 hover:bg-rose-200 flex items-center justify-center text-xs font-bold transition">
               🗑️
             </button>
           </div>
@@ -487,7 +555,7 @@
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
           body: JSON.stringify(body)
         });
-        if (!res.ok) throw new Error('ไม่สามารถเพิ่มรายการทุนได้');
+        if (!res.ok) throw new Error('Failed to add scholarship');
         e.target.reset();
         loadScholarships();
       } catch (err) {
@@ -496,7 +564,7 @@
     });
 
     async function deleteScholarship(id) {
-      if (!confirm('ยืนยันการลบรายการทุนการศึกษานี้?')) return;
+      if (!confirm('Confirm deletion?')) return;
       const token = localStorage.getItem('token');
       await fetch(`${API_URL}/api/scholarships/${id}`, {
         method: 'DELETE',
@@ -557,7 +625,7 @@
         if (!res.ok) throw new Error(data.error);
         e.target.reset();
         switchAuthTab('login');
-        showAlert('authAlert', '✅ ' + data.message + ' กรุณาเข้าสู่ระบบ');
+        showAlert('authAlert', '✅ ' + data.message);
       } catch (err) {
         showAlert('authAlert', '❌ ' + err.message, true);
       }
@@ -593,6 +661,8 @@
     function checkAuth() {
       const token = localStorage.getItem('token');
       const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+      applyTranslations();
 
       document.getElementById('authSection').classList.add('hidden');
       document.getElementById('studentSection').classList.add('hidden');
@@ -644,6 +714,7 @@
     async function loadApplications() {
       const token = localStorage.getItem('token');
       const user = JSON.parse(localStorage.getItem('user'));
+      const t = translations[currentLang];
       const res = await fetch(`${API_URL}/api/applications`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -657,7 +728,7 @@
 
         const tbody = document.getElementById('adminTableBody');
         tbody.innerHTML = apps.length === 0 
-          ? `<tr><td colspan="6" class="text-center py-8 text-slate-400">ยังไม่มีข้อมูลผู้สมัครทุน</td></tr>`
+          ? `<tr><td colspan="6" class="text-center py-8 text-slate-400">${t.empty_apps}</td></tr>`
           : apps.map(app => `
             <tr class="hover:bg-blue-50/40 transition">
               <td class="py-4 px-4">
@@ -670,21 +741,21 @@
               <td class="py-4 px-4 font-medium text-slate-700">${app.scholarship_type}</td>
               <td class="py-4 px-4">
                 ${app.document_path 
-                  ? `<a href="${API_URL}/${app.document_path}" target="_blank" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">📄 เปิดดูไฟล์</a>` 
+                  ? `<a href="${API_URL}/${app.document_path}" target="_blank" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">📄 ${t.btn_view_file}</a>` 
                   : '-'}
               </td>
               <td class="py-4 px-4">${getStatusBadge(app.status)}</td>
               <td class="py-4 px-4 text-right space-x-1.5">
-                <button onclick="updateStatus(${app.id}, 'Approved')" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-semibold shadow-sm transition">อนุมัติ</button>
-                <button onclick="updateStatus(${app.id}, 'Rejected')" class="px-3 py-1.5 bg-rose-500 hover:bg-rose-600 text-white rounded-xl text-xs font-semibold shadow-sm transition">ไม่อนุมัติ</button>
+                <button onclick="updateStatus(${app.id}, 'Approved')" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-semibold shadow-sm transition">${t.btn_approve}</button>
+                <button onclick="updateStatus(${app.id}, 'Rejected')" class="px-3 py-1.5 bg-rose-500 hover:bg-rose-600 text-white rounded-xl text-xs font-semibold shadow-sm transition">${t.btn_reject}</button>
               </td>
             </tr>
           `).join('');
       } else {
-        document.getElementById('studentTotalCount').innerHTML = `${apps.length} <span class="text-sm font-normal">${translations[currentLang].unit_item}</span>`;
+        document.getElementById('studentTotalCount').innerHTML = `${apps.length} <span class="text-sm font-normal">${t.unit_item}</span>`;
         const list = document.getElementById('studentAppsList');
         list.innerHTML = apps.length === 0
-          ? '<div class="text-center py-10 text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">ยังไม่มีประวัติการสมัครทุน</div>'
+          ? `<div class="text-center py-10 text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">${t.empty_my_apps}</div>`
           : apps.map(app => `
             <div class="p-4 bg-slate-50 hover:bg-white rounded-2xl border border-slate-200/80 shadow-sm transition flex justify-between items-center gap-3">
               <div>
@@ -700,9 +771,10 @@
     }
 
     function getStatusBadge(status) {
-      if (status === 'Approved') return '<span class="inline-flex items-center gap-1 px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs font-bold">✅ อนุมัติแล้ว</span>';
-      if (status === 'Rejected') return '<span class="inline-flex items-center gap-1 px-3 py-1 bg-rose-100 text-rose-700 rounded-full text-xs font-bold">❌ ไม่อนุมัติ</span>';
-      return '<span class="inline-flex items-center gap-1 px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-bold">⏳ รอพิจารณา</span>';
+      const t = translations[currentLang];
+      if (status === 'Approved') return `<span class="inline-flex items-center gap-1 px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs font-bold">${t.status_approved}</span>`;
+      if (status === 'Rejected') return `<span class="inline-flex items-center gap-1 px-3 py-1 bg-rose-100 text-rose-700 rounded-full text-xs font-bold">${t.status_rejected}</span>`;
+      return `<span class="inline-flex items-center gap-1 px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-bold">${t.status_pending}</span>`;
     }
 
     async function updateStatus(id, status) {
